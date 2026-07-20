@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# Large/private data artifacts
+*.pkl
+*.pth
+*.pt
+*.ckpt
+*.h5
+
+# Generated experiment outputs
+record/
+*.csv
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# Keep source and repository metadata tracked explicitly.
+!README.md
+!LICENSE
+!.gitignore
+!*.py
