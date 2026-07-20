@@ -15,16 +15,14 @@ __pycache__/
 venv/
 env/
 
-# Large/private data artifacts
-*.pkl
-*.pth
-*.pt
-*.ckpt
-*.h5
+# Large/private top-level data artifacts
+learning_data_*.pkl
+testing_data_*.pkl
 
-# Generated experiment outputs
-record/
-*.csv
+# Oversized generated prediction exports
+record/**/predictions_results.csv
+
+# Generated figures and local image outputs
 *.pdf
 *.png
 *.jpg
