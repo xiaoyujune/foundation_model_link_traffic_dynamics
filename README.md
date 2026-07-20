@@ -49,6 +49,14 @@ Required LA County test file:
 testing_data_2025-12-08_2025-12-14_LA_County.pkl
 ```
 
+Example LA County test file included in this repository:
+
+```text
+example_testing_data_2025-12-08_2025-12-14_LA_County_10pct.pkl
+```
+
+This example file is a reproducible random 10% sample of `testing_data_2025-12-08_2025-12-14_LA_County.pkl`, selected with `random_state=42`. It is provided so users can inspect the expected data schema and run small-scale tests without downloading the full dataset.
+
 Optional transfer-test files used by `testing_benchmarks.py`:
 
 ```text
@@ -107,7 +115,7 @@ record/pretrain_models/
 
 ### 2. Test the Foundation Model
 
-Place the LA County testing file in the repository root:
+Place the full LA County testing file in the repository root:
 
 ```text
 testing_data_2025-12-08_2025-12-14_LA_County.pkl
@@ -124,6 +132,12 @@ Default outputs are saved to:
 ```text
 record/test_LA_county_2ndDec/final_metrics.txt
 record/test_LA_county_2ndDec/predictions_results.csv
+```
+
+For a smaller demo run, you can edit the `data_path` argument in `FM_testing.py` to use:
+
+```text
+example_testing_data_2025-12-08_2025-12-14_LA_County_10pct.pkl
 ```
 
 ### 3. Train Benchmark Models
@@ -183,6 +197,5 @@ Common outputs include:
 ## License
 
 This project is released under the MIT License. See `LICENSE` for details.
-
 
 
