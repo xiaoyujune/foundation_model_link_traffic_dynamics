@@ -1,1 +1,0 @@
-{"learning_rate": 0.15178161568424073, "num_leaves": 138, "max_depth": 11, "feature_fraction": 0.9786829372712745, "objective": "mape", "metric": "mape", "n_jobs": 16, "verbose": -1}

@@ -1,0 +1,44 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "interval_minutes": 5,
+  "history_steps": 7,
+  "horizon_steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "batch_size": 1024,
+  "epochs": 30,
+  "patience": 5,
+  "transformer_lr": 0.0001,
+  "mlp_lr": 0.001,
+  "mlp_width": 256,
+  "mlp_depth": 3,
+  "mlp_dropout": 0.1,
+  "boost_rounds": 1000,
+  "boost_patience": 30,
+  "boost_learning_rate": 0.05,
+  "boost_leaves": 63,
+  "speed_floor_mph": 0.1,
+  "travel_time_mape_epsilon_hours": 1e-05,
+  "expected_test_origins": {
+    "1": 1332320,
+    "2": 1323312
+  },
+  "expected_test_links": 663,
+  "context": "snapshot",
+  "reported_horizons_minutes": [
+    5,
+    10,
+    15
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "batch_size": 4096,
+  "pretrain_epochs": 30,
+  "finetune_epochs": 30,
+  "patience": 10,
+  "min_delta": 0.001,
+  "speed_floor_mph": 0.1,
+  "mape_epsilon_hours": 1e-05,
+  "peak_weekday_windows": [
+    [
+      7,
+      10
+    ],
+    [
+      16,
+      19
+    ]
+  ],
+  "learning_rate_pretrain": 0.001,
+  "learning_rate_finetune": 0.0001
+}

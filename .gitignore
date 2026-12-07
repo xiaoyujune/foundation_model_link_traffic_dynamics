@@ -1,7 +1,5 @@
-# macOS
+# Operating-system and Python caches
 .DS_Store
-
-# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -9,27 +7,39 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Environments
+# Environments and local settings
 .env
 .venv/
 venv/
 env/
 
-# Large/private top-level data artifacts
-learning_data_*.pkl
-testing_data_*.pkl
-
-# Oversized generated prediction exports
-record/**/predictions_results.csv
-
-# Generated figures and local image outputs
+# Local inputs and generated experiment outputs
+data/
+outputs/
+record/
+revision_outputs/
+*.pkl
+*.pickle
+*.pth
+*.pt
+*.npz
+*.npy
+*.csv
+*.parquet
+*.h5
+*.hdf5
 *.pdf
 *.png
 *.jpg
 *.jpeg
+*.tif
+*.tiff
+.mpl-cache/
+**/result.json
+**/training_log.json
+**/history.json
+**/READY.json
+**/evaluation_summary.json
 
-# Keep source and repository metadata tracked explicitly.
-!README.md
-!LICENSE
-!.gitignore
-!*.py
+# Retain the sample dataset distributed with the project.
+!example_testing_data_2025-12-08_2025-12-14_LA_County_10pct.pkl

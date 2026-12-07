@@ -1,0 +1,18 @@
+{
+  "neighbor_lag_minutes": 5,
+  "neighbor_columns": [
+    "up_speed",
+    "up_flow",
+    "up_density",
+    "down_speed",
+    "down_flow",
+    "down_density"
+  ],
+  "pretrain_epochs": 30,
+  "batch_size": 4096,
+  "learning_rate_pretrain": 0.001,
+  "patience": 10,
+  "min_delta": 0.001,
+  "mask_ratio": 0.3,
+  "amp_initial_scale": 32.0
+}

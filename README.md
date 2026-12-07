@@ -1,201 +1,49 @@
-# Foundation Model for Road Links
+# A Learning Framework toward Foundation Models for Road-Link Traffic Dynamics
 
-This repository contains code for training, evaluating, and analyzing a foundation model for road-link travel-time estimation. The main model is a masked autoencoder-style Transformer that learns representations from heterogeneous road-link features, then fine-tunes those representations for supervised travel-time prediction.
+This repository implements a framework for learning reusable representations of
+road-link traffic dynamics through self-supervised pre-training and supervised
+fine-tuning. It combines road geometry, traffic measurements, weather, land use
+and temporal context in a feature-token Transformer. The available Southern
+California data provide a limited-scale proof-of-concept study; the implemented
+model is referred to as the **FM prototype**.
 
-The code also includes benchmark models, transfer-testing utilities, and analysis scripts for model behavior and attention visualization.
+The experiments evaluate travel-time estimation, zero-shot spatial transfer,
+same-time traffic-state estimation, and short-term forecasting from neighboring
+links. LightGBM, Deep MLP and a link-specific Greenshields model provide
+benchmarks where applicable.
 
-## Repository Contents
+## Experiments
 
-| File | Purpose |
+| Task | Inputs | Target | Methods |
+| --- | --- | --- | --- |
+| Travel-time estimation | Focal-link road attributes, traffic measurements and context; no current speed | Travel time at the same time | FM prototype, randomly initialized Transformer, LightGBM, Deep MLP, Greenshields |
+| Zero-shot spatial transfer | Features from Orange County or San Diego County | Same-time travel time, without target-county fitting | LA-trained FM prototype and benchmarks |
+| Same-time state estimation | Focal attributes and other traffic variables; the target and its `Previous_*` value are excluded | Speed, flow or density at time `t`, modeled separately | FM prototype, LightGBM, Deep MLP |
+| Neighbor-based forecasting | Retained focal attributes at `t` and upstream/downstream speed, flow and density at `t`; all focal speed/flow/density measurements and their lags are excluded | Focal speed, flow or density at future horizons | FM prototype, LightGBM, Deep MLP |
+| Representation and attention analysis | Trained encoders, permitted feature inputs and defined traffic scenarios | Feature sensitivity, latent representations and attention matrices | Numerical analysis of trained models and random-encoder controls |
+
+## Repository structure
+
+| Path | Purpose |
 | --- | --- |
-| `Training.py` | Trains the TrafficMAE model with self-supervised masked-feature reconstruction followed by supervised fine-tuning for travel-time prediction. |
-| `FM_testing.py` | Runs inference with the fine-tuned foundation model and saves predictions and test metrics. |
-| `train_linear_benchmark.py` | Trains link-specific Greenshields baseline models. |
-| `train_nonlinear_benchmarks.py` | Trains nonlinear LightGBM and deep MLP benchmark models with Optuna tuning. |
-| `testing_benchmarks.py` | Evaluates benchmark models across LA County and zero-shot transfer scenarios. |
-| `analysis.py` | Produces model-analysis figures, including feature importance and embedding comparisons. |
-| `visualize_attention.py` | Generates contextual attention visualizations for selected scenario examples. |
-| `record/` | Stores trained model weights, preprocessors, training logs, benchmark artifacts, predictions, metrics, and generated figures. |
+| `Training.py` | TrafficMAE architecture, feature definitions and preprocessing |
+| `experiments/` | Shared preparation, five-seed training, forecasting, evaluation and representation analysis |
+| `experiments/configs/` | Task-specific hyperparameters, feature policies and checkpoint identities |
+| `FM_testing.py` | Saved-model travel-time inference |
+| `train_linear_benchmark.py` | Link-specific Greenshields calibration |
+| `train_nonlinear_benchmarks.py` | LightGBM and Deep MLP hyperparameter selection and training |
+| `testing_benchmarks.py` | Numerical evaluation of saved benchmark models |
+| `analysis.py` | Numerical feature-sensitivity and representation diagnostics |
+| `attention_analysis.py` | Scenario-based attention extraction |
 
-## Model Overview
+## Data availability
 
-The TrafficMAE model represents each road-link observation as a sequence of feature tokens:
-
-- Numerical features are projected into dense embeddings.
-- Categorical features are embedded with learned lookup tables.
-- A Transformer encoder learns interactions among geometric, traffic, temporal, weather, and land-use features.
-- During pretraining, random feature tokens are masked and reconstructed.
-- During fine-tuning, the model predicts travel time from the learned road-link embedding.
-
-The default target is travel time:
-
-```text
-travel_time = link_length / speed
-```
-
-## Input Data
-
-The scripts expect pickle files containing pandas DataFrames with columns matching the feature definitions in `Training.py`.
-
-Required training file:
-
-```text
-learning_data_2025-11-01_2025-12-07_LA_County.pkl
-```
-
-Required LA County test file:
-
-```text
-testing_data_2025-12-08_2025-12-14_LA_County.pkl
-```
-
-Example LA County test file included in this repository:
-
-```text
-example_testing_data_2025-12-08_2025-12-14_LA_County_10pct.pkl
-```
-
-This example file is a reproducible random 10% sample of `testing_data_2025-12-08_2025-12-14_LA_County.pkl`, selected with `random_state=42`. It is provided so users can inspect the expected data schema and run small-scale tests without downloading the full dataset.
-
-Optional transfer-test files used by `testing_benchmarks.py`:
-
-```text
-testing_data_2025-11-01_2025-11-30_Orange_County.pkl
-testing_data_2025-11-01_2025-11-30_SD_County.pkl
-```
-
-Expected columns include:
-
-- Identifiers and time: `Link_ID`, `Time`
-- Target-related fields: `Speed`
-- Static road features: `Length`, `Num_Lanes`, `Free_Flow_Speed`, `Num_In_Links`, `Num_Out_Links`, `Orientation`, `Grade`, `Sinuosity`, `Max_Curvature`, `Mean_Curvature`, `Land_Use`
-- Dynamic traffic features: `Previous_Speed`, `Previous_Flow`, `Previous_Density`, `Flow`, `Density`, `Truck_Proportion`
-- Context features: `Time_of_Day`, `Day_of_Week`, `Holiday`, `Weather_Type`, `Temperature`, `Visibility`, `Precipitation`
-
-Full set of training data will be available upon request, except private INRIX data.
-
-## Environment Setup
-
-Create and activate a Python environment, then install the main dependencies:
-
-```bash
-pip install torch pandas numpy scikit-learn lightgbm optuna matplotlib seaborn geopandas
-```
-
-The training scripts are configured for CUDA acceleration and large batch sizes. If you run on CPU, Apple Silicon, or a smaller GPU, reduce `BATCH_SIZE`, `num_workers`, and `pin_memory` settings in the scripts as needed.
-
-## Usage
-
-Run commands from the repository root.
-
-### 1. Train the Foundation Model
-
-Place the training data file in the repository root:
-
-```text
-learning_data_2025-11-01_2025-12-07_LA_County.pkl
-```
-
-Then run:
-
-```bash
-python Training.py
-```
-
-This creates or updates:
-
-```text
-record/traffic_preprocessor.pkl
-record/traffic_mae_pretrained.pth
-record/traffic_mae_finetuned.pth
-record/log_pretrain.csv
-record/log_finetune.csv
-record/pretrain_models/
-```
-
-### 2. Test the Foundation Model
-
-Place the full LA County testing file in the repository root:
-
-```text
-testing_data_2025-12-08_2025-12-14_LA_County.pkl
-```
-
-Then run:
-
-```bash
-python FM_testing.py
-```
-
-Default outputs are saved to:
-
-```text
-record/test_LA_county_2ndDec/final_metrics.txt
-record/test_LA_county_2ndDec/predictions_results.csv
-```
-
-For a smaller demo run, you can edit the `data_path` argument in `FM_testing.py` to use:
-
-```text
-example_testing_data_2025-12-08_2025-12-14_LA_County_10pct.pkl
-```
-
-### 3. Train Benchmark Models
-
-Train the Greenshields baseline:
-
-```bash
-python train_linear_benchmark.py
-```
-
-Train the LightGBM and MLP baselines:
-
-```bash
-python train_nonlinear_benchmarks.py
-```
-
-Benchmark artifacts are saved under `record/`, including preprocessors, model files, and selected hyperparameters.
-
-### 4. Evaluate Benchmarks
-
-After benchmark models are trained and the test files are available, run:
-
-```bash
-python testing_benchmarks.py
-```
-
-This evaluates Greenshields, LightGBM, and MLP baselines and compares them with precomputed foundation-model MAPE values across the configured scenarios.
-
-### 5. Run Analysis and Visualization
-
-Generate model-analysis figures:
-
-```bash
-python analysis.py
-```
-
-Generate attention heatmaps for hand-crafted contextual scenarios:
-
-```bash
-python visualize_attention.py
-```
-
-Check the paths inside these scripts before running them. Some paths may need to be changed from local absolute paths to repository-relative paths for a new environment.
-
-## Outputs
-
-Common outputs include:
-
-- Pre-trained and fine-tuned foundation model weights: `record/`
-- Saved preprocessing objects: `record/traffic_preprocessor.pkl`, `record/baseline_preprocessor.pkl`
-- Prediction CSVs: `record/test_*/predictions_results.csv`
-- Test metrics: `record/test_*/final_metrics.txt`
-- Training logs: `record/log_pretrain.csv`, `record/log_finetune.csv`
-- Benchmark model files and parameters under `record/`
-- Analysis plots and attention visualizations under `record/`
+A [sample of the processed dataset](example_testing_data_2025-12-08_2025-12-14_LA_County_10pct.pkl)
+is provided in this repository. The full dataset includes commercial data that
+cannot be made publicly available. Requests for the full processed dataset may
+be directed to the authors. Access is conditional on approval from the commercial
+data providers to share processed data rather than raw data.
 
 ## License
 
-This project is released under the MIT License. See `LICENSE` for details.
-
-
+MIT License. See [LICENSE](LICENSE).

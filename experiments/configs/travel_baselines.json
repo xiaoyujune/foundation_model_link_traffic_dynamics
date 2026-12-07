@@ -1,0 +1,32 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "lightgbm": {
+    "learning_rate": 0.15178161568424073,
+    "num_leaves": 138,
+    "max_depth": 11,
+    "feature_fraction": 0.9786829372712745,
+    "objective": "mape",
+    "metric": "mape",
+    "n_jobs": 16,
+    "verbose": -1
+  },
+  "mlp": {
+    "hidden_dim": 256,
+    "depth": 3,
+    "lr": 0.002554317272603547,
+    "dropout": 0.3449850902039148
+  },
+  "expected_rows": {
+    "train": 10042547,
+    "validation": 2346367,
+    "LA": 2346345,
+    "Orange": 4108626,
+    "SD": 2793300
+  }
+}

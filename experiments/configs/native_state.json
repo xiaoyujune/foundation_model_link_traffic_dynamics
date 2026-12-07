@@ -1,0 +1,41 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_offset_minutes": 0,
+  "target_offset_minutes": 0,
+  "exclude_current_and_previous_target": true,
+  "current_speed_for_flow_density": true,
+  "neighbors": false,
+  "expected_rows": {
+    "train": 10042547,
+    "validation": 2346367,
+    "test": 2346345
+  },
+  "expected_links": 1165,
+  "batch_size": 1024,
+  "epochs": 30,
+  "patience": 5,
+  "learning_rate": 0.0001,
+  "loss": "native MAE scaled by training-target mean",
+  "speed_floor_mph": 0.1,
+  "travel_time_mape_epsilon_hours": 1e-05,
+  "lightgbm": {
+    "learning_rate": 0.15178161568424073,
+    "num_leaves": 138,
+    "max_depth": 11,
+    "feature_fraction": 0.9786829372712745
+  },
+  "mlp": {
+    "hidden_dim": 256,
+    "depth": 3,
+    "lr": 0.002554317272603547,
+    "dropout": 0.3449850902039148
+  },
+  "boost_rounds": 1000,
+  "boost_patience": 30
+}

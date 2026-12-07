@@ -46,7 +46,7 @@ class SimpleDataset(Dataset):
 # MAIN TRAINING PIPELINE
 # ==========================================
 if __name__ == "__main__":
-    # os.makedirs('record', exist_ok=True)
+    os.makedirs('record', exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     
     print("Loading training data...")
