@@ -1,4 +1,4 @@
-"""Aggregate computed experiment metrics without bundled results or plotting."""
+
 import json
 from pathlib import Path
 import pickle
