@@ -1,4 +1,4 @@
-"""Original six-horizon fitting loops used by the Figure 7 snapshot arms."""
+
 from contextlib import nullcontext
 import json
 import numpy as np
