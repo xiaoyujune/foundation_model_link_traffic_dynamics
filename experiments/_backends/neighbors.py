@@ -1,4 +1,4 @@
-"""Exact-time directional aggregation; no interpolation across missing bins."""
+
 from collections import defaultdict
 import numpy as np
 
