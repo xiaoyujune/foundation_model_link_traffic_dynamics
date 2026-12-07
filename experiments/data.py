@@ -1,4 +1,3 @@
-"""Train-only preprocessing and exact-time cohorts for the manuscript tasks."""
 import json
 import pickle
 from pathlib import Path
