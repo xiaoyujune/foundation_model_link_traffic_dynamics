@@ -1,4 +1,4 @@
-"""Compute attention matrices for defined traffic scenarios; no figure generation."""
+"""Compute attention matrices for defined traffic scenarios"""
 import argparse
 import pickle
 from pathlib import Path
