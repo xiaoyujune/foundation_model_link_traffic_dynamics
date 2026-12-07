@@ -1,4 +1,4 @@
-"""Figure 7 architectures; the public runner enables only the snapshot context."""
+
 import torch
 from torch import nn
 from torch.nn import functional as F
