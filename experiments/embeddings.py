@@ -1,4 +1,4 @@
-"""Figure 6 controls from saved Figure 5 models, without additional fitting."""
+
 from contextlib import nullcontext
 import json
 from pathlib import Path
