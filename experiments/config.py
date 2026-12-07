@@ -1,4 +1,4 @@
-"""Experiment roster and training settings."""
+
 import json
 from pathlib import Path
 
@@ -23,7 +23,6 @@ def load_protocol(name):
 
 
 def roster():
-    """Study tasks; no scheduler actions are performed."""
     for seed in SEEDS:
         for method in ('fm', 'scratch'):
             yield dict(experiment='travel-time', method=method, seed=seed, target='travel_time')
